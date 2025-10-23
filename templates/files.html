@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Files for {{ date }}/{{ hour }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <a href="{{ url_for('list_hour_folders', date=date) }}">&larr; Back to Hours</a>
+        <h1>Files for {{ date }} at {{ hour }}:00</h1>
+        <ul class="item-list">
+            {% for file in files %}
+                <li class="with-preview">
+                    <a href="{{ url_for('serve_file', date=date, hour=hour, filename=file.name) }}" target="_blank">
+                        {{ file.name }}
+                    </a>
+                    <div class="preview-box">
+                        {% if file.type == 'image' %}
+                            <img src="{{ url_for('serve_file', date=date, hour=hour, filename=file.name) }}" alt="Preview">
+                        {% elif file.type == 'video' %}
+                            <video src="{{ url_for('serve_file', date=date, hour=hour, filename=file.name) }}" muted loop autoplay></video>
+                        {% endif %}
+                    </div>
+                     <form action="{{ url_for('delete_file', date=date, hour=hour, filename=file.name) }}" method="post" style="display: inline-block; margin-left: 20px;">
+                        <button type="submit" onclick="return confirm('Are you sure you want to delete this file?')">Delete</button>
+                    </form>
+                </li>
+            {% else %}
+                <li>No files found in this batch.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

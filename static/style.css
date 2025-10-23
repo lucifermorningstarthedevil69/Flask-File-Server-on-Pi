@@ -1,0 +1,247 @@
+/* General Body & Typography */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #343a40;
+    margin: 0;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+h1, h2 {
+    color: #212529;
+    font-weight: 600;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* Main Grid Layout */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    align-items: start;
+}
+
+.content-area {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+}
+
+.sidebar {
+    position: sticky;
+    top: 2rem;
+}
+
+/* Stats Component */
+.stats-grid {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    display: grid;
+    grid-template-areas:
+        "chart"
+        "legend"
+        "system";
+    gap: 2rem;
+}
+
+.chart-container {
+    grid-area: chart;
+    position: relative;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-center-text {
+    position: absolute;
+    text-align: center;
+    font-weight: 600;
+    color: #495057;
+}
+
+.chart-center-text span {
+    display: block;
+    font-size: 2.5rem;
+    color: #212529;
+}
+
+.legend-container {
+    grid-area: legend;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.legend-label {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.legend-count {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.system-stats-container {
+    grid-area: system;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    border-top: 1px solid #e9ecef;
+    padding-top: 1.5rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item.wide {
+    grid-column: 1 / -1; /* Span across both columns */
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #212529;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Upload Center */
+.upload-center {
+    text-align: center;
+    padding: 2.5rem;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    background-color: #f8f9fa;
+    margin-bottom: 2rem;
+}
+
+.upload-center h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.upload-center p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* File & Folder Lists */
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.item-list li a {
+    display: block;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #e9ecef;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.item-list li a:hover {
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+}
+
+/* File View */
+.file-view-container {
+    text-align: center;
+}
+.file-view-container img, .file-view-container video {
+    max-width: 100%;
+    border-radius: 8px;
+}
+.file-view-container pre {
+    text-align: left;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Preview Box */
+.with-preview {
+    position: relative;
+}
+
+.preview-box {
+    display: none;
+    position: absolute;
+    top: -150px; /* Adjust as needed */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 150px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+    padding: 5px;
+}
+
+.with-preview:hover .preview-box {
+    display: block;
+}
+
+.preview-box img, .preview-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
